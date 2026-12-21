@@ -47,7 +47,7 @@ observe
 
 bons.ai is not a subagent and is not defined by one runtime. takt is one possible coding-task runtime that bons.ai can use through an adapter.
 
-Read the [Meta-Agent declaration](docs/meta-agent-declaration.md) for bons.ai's identity and boundaries, and the [usage guide](docs/usage.md) for intended CLI and MCP workflows. Proposed commands and tools are design targets until implemented.
+Read the [Meta-Agent declaration](docs/meta-agent-declaration.md) for bons.ai's identity and boundaries, the [usage guide](docs/usage.md) for CLI and MCP workflows, and the [inter-delegate MCP guide](mcp/README.md) for the imported coordination adapter. Higher-level CLI and MCP commands remain proposed until implemented.
 
 ## Agent
 
