@@ -34,11 +34,21 @@ MCP request:
 
 ```json
 {
-  "tool": "evaluate_team",
-  "arguments": {
-    "goal": "Implement issue 42 in bonsai/example",
-    "constraints": ["Changes must be isolated in a branch or worktree"],
-    "expected_output": ["A pull request", "CI evidence"]
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "tools/call",
+  "params": {
+    "name": "evaluate_team",
+    "arguments": {
+      "goal": "Implement issue 42 in bonsai/example",
+      "constraints": [
+        "Changes must be isolated in a branch or worktree"
+      ],
+      "expected_output": [
+        "A pull request",
+        "CI evidence"
+      ]
+    }
   }
 }
 ```
@@ -63,12 +73,22 @@ MCP request:
 
 ```json
 {
-  "tool": "delegate_task",
-  "arguments": {
-    "agent_id": "<agent-id>",
-    "task": "Implement issue 42 in bonsai/example",
-    "expected_output": ["PR URL", "CI result"],
-    "constraints": ["Do not merge"]
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "tools/call",
+  "params": {
+    "name": "delegate_task",
+    "arguments": {
+      "agent_id": "<agent-id>",
+      "task": "Implement issue 42 in bonsai/example",
+      "expected_output": [
+        "PR URL",
+        "CI result"
+      ],
+      "constraints": [
+        "Do not merge"
+      ]
+    }
   }
 }
 ```
@@ -94,13 +114,18 @@ MCP request:
 
 ```json
 {
-  "tool": "start_takt_run",
-  "arguments": {
-    "repo": "bonsai/example",
-    "issue": 42,
-    "workflow": "simple-mini",
-    "provider": "opencode",
-    "model": "<model>"
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "tools/call",
+  "params": {
+    "name": "start_takt_run",
+    "arguments": {
+      "repo": "bonsai/example",
+      "issue": 42,
+      "workflow": "simple-mini",
+      "provider": "opencode",
+      "model": "<model>"
+    }
   }
 }
 ```
