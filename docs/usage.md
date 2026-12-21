@@ -150,3 +150,18 @@ The response distinguishes a cancellation request from a confirmed stopped run. 
 - Approval requirements come from the target interface and network policy.
 - Agent identity and capability are read from the Agent's declaration; runtime execution state is read from that runtime.
 - Every action returns references that let a person inspect the request and its result.
+
+
+## Existing coordination MCP adapter
+
+bons.ai now includes the imported `inter-delegate` stdio MCP adapter under `mcp/`. It provides a concrete first interface for local Agent coordination. See [mcp/README.md](../mcp/README.md) for setup and side effects.
+
+Current tool names include:
+
+- **Observe / route:** `delegate_detect`, `delegate_model`, `delegate_providers`, `delegate_status`, `delegate_config`, `kanban_list`, `kanban_board`, `team_list`, `wt_list`, `org_status`
+- **Coordination state:** `kanban_reserve`, `kanban_claim`, `kanban_update`, `team_register`, `team_ping`
+- **Runtime / worktree actions:** `delegate_route`, `kanban_dispatch`, `wt_create`, `wt_remove`, `wt_prune`
+
+The tool names listed above are the imported server's actual contract. The higher-level names in the earlier examples (`evaluate_team`, `delegate_task`, `evaluate_artifact`) remain proposed bons.ai core interfaces. The Meta-Agent can use this adapter as an execution and coordination interface while keeping its network-level responsibilities broader than this one server.
+
+Tools that reserve or update cards, register or ping an Agent, execute a dispatch, or mutate Git worktrees have local side effects. Review arguments and the adapter guide before calling them. `delegate_route` is non-executing unless `execute=true`; `kanban_dispatch` can also execute when explicitly requested.
