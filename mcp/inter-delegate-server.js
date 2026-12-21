@@ -1,9 +1,9 @@
 'use strict';
 // bons.ai Agent coordination adapter: imported Inter-Delegate MCP server (stdio, zero deps).
 // Meta-Agent coordination: task routing, work reservations, team registry, and git worktree management.
-// cline ↔ kilo ↔ opencode の相互移譲と、サブエージェントの作業衝突防止をここで担う。
+// cline ↔ kilo ↔ opencode の相互移譲と、Agent間の作業衝突防止をここで担う。
 // State: ~/.kilo/kanban/board.json (cards + agents / file-locked, single source of truth)
-// 統括 (Muse/bons.ai) は org_status を読めば全体状況を掴める。
+// Meta-Agent (bons.ai) は org_status で全体状況を観測できる。
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
